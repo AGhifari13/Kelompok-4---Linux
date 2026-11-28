@@ -1,0 +1,50 @@
+[
+  {
+    "id_notifikasi": "1",
+    "id_pengguna": "1",
+    "id_peringatan": "1",
+    "isi_pesan": "Peringatan hujan lebat untuk wilayah Dolopo, Kabupaten Madiun.",
+    "waktu_kirim": "2026-11-08 18:00:00",
+    "status_baca": "0"
+  },
+  {
+    "id_notifikasi": "2",
+    "id_pengguna": "2",
+    "id_peringatan": "2",
+    "isi_pesan": "Peringatan angin kencang untuk wilayah Mejayan.",
+    "waktu_kirim": "2026-11-09 17:00:00",
+    "status_baca": "0"
+  },
+  {
+    "id_notifikasi": "3",
+    "id_pengguna": "6",
+    "id_peringatan": "3",
+    "isi_pesan": "Peringatan banjir tingkat Awas untuk wilayah Saradan.",
+    "waktu_kirim": "2026-11-11 18:00:00",
+    "status_baca": "0"
+  },
+  {
+    "id_notifikasi": "4",
+    "id_pengguna": "7",
+    "id_peringatan": "4",
+    "isi_pesan": "Peringatan hujan lebat untuk wilayah Maospati, Magetan.",
+    "waktu_kirim": "2026-11-10 20:00:00",
+    "status_baca": "1"
+  },
+  {
+    "id_notifikasi": "5",
+    "id_pengguna": "9",
+    "id_peringatan": "5",
+    "isi_pesan": "Peringatan genangan air untuk wilayah Paron, Ngawi.",
+    "waktu_kirim": "2026-11-12 16:00:00",
+    "status_baca": "0"
+  },
+  {
+    "id_notifikasi": "6",
+    "id_pengguna": "1",
+    "id_peringatan": "3",
+    "isi_pesan": "Info banjir Saradan, pantau kondisi lahan Anda di wilayah terdekat.",
+    "waktu_kirim": "2026-11-11 18:30:00",
+    "status_baca": "1"
+  }
+]

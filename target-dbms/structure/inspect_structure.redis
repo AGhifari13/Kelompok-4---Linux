@@ -1,0 +1,12 @@
+# Lihat struktur data yang terbentuk setelah migrasi
+DBSIZE
+SCAN 0 MATCH tanaman:* COUNT 100
+TYPE tanaman:1
+TYPE tanaman:ids
+TYPE tanaman:nama:padi
+TYPE cuaca:wilayah:1
+TYPE notifikasi:unread:1
+HLEN tanaman:1
+HKEYS cuaca:1
+SCARD tanaman:ids
+ZCARD cuaca:wilayah:1

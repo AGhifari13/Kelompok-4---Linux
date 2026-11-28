@@ -1,0 +1,22 @@
+# === WORKLOAD KEY-VALUE: akses data berdasarkan key ===
+# --- W1. Ambil konfigurasi satu tanaman lewat key
+TYPE tanaman:1
+HGETALL tanaman:1
+HGET tanaman:1 curah_hujan_maks
+# --- W2. Cari id tanaman lewat nama (index key), lalu ambil datanya
+GET tanaman:nama:cabai_rawit
+HGETALL tanaman:4
+# --- W3. Daftar semua id tanaman
+SMEMBERS tanaman:ids
+# --- W4. Cuaca wilayah 1 (Dolopo): semua, rentang waktu 8 Nov 2026, dan data terbaru
+ZRANGE cuaca:wilayah:1 0 -1 WITHSCORES
+ZRANGEBYSCORE cuaca:wilayah:1 1794096000 1794182399
+ZREVRANGE cuaca:wilayah:1 0 0
+HGETALL cuaca:7
+# --- W5. Peringatan aktif untuk wilayah 5 (Saradan) beserta detailnya
+SMEMBERS peringatan:wilayah:5
+HGETALL peringatan:3
+# --- W6. Notifikasi pengguna 1: terbaru dulu, dan jumlah belum dibaca
+ZREVRANGE notifikasi:pengguna:1 0 -1 WITHSCORES
+GET notifikasi:unread:1
+HGETALL notifikasi:6
