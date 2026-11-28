@@ -1,0 +1,46 @@
+
+# Lihat struktur data yang terbentuk setelah migrasi
+127.0.0.1:6379> DBSIZE
+(integer) 55
+127.0.0.1:6379> SCAN 0 MATCH tanaman:* COUNT 100
+1) "0"
+2)  1) "tanaman:2"
+    2) "tanaman:6"
+    3) "tanaman:3"
+    4) "tanaman:nama:kedelai"
+    5) "tanaman:nama:bawang_merah"
+    6) "tanaman:nama:tebu"
+    7) "tanaman:nama:padi"
+    8) "tanaman:nama:cabai_rawit"
+    9) "tanaman:ids"
+   10) "tanaman:1"
+   11) "tanaman:nama:jagung"
+   12) "tanaman:4"
+   13) "tanaman:5"
+127.0.0.1:6379> TYPE tanaman:1
+hash
+127.0.0.1:6379> TYPE tanaman:ids
+set
+127.0.0.1:6379> TYPE tanaman:nama:padi
+string
+127.0.0.1:6379> TYPE cuaca:wilayah:1
+zset
+127.0.0.1:6379> TYPE notifikasi:unread:1
+string
+127.0.0.1:6379> HLEN tanaman:1
+(integer) 7
+127.0.0.1:6379> HKEYS cuaca:1
+ 1) "id_wilayah"
+ 2) "waktu"
+ 3) "jenis_data"
+ 4) "suhu"
+ 5) "kelembapan"
+ 6) "curah_hujan"
+ 7) "kecepatan_angin"
+ 8) "kondisi"
+ 9) "kecamatan"
+10) "kabupaten"
+127.0.0.1:6379> SCARD tanaman:ids
+(integer) 6
+127.0.0.1:6379> ZCARD cuaca:wilayah:1
+(integer) 3

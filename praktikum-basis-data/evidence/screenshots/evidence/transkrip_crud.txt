@@ -1,0 +1,99 @@
+
+# === CREATE ===
+
+# C1. Tambah tanaman baru (id 7) + daftarkan di index
+127.0.0.1:6379> HSET tanaman:7 nama_tanaman "Kacang Tanah" masa_tanam_hari 95 curah_hujan_min 50.00 curah_hujan_maks 150.00 suhu_min 20.00 suhu_maks 33.00
+(integer) 6
+127.0.0.1:6379> SADD tanaman:ids 7
+(integer) 1
+127.0.0.1:6379> SET tanaman:nama:kacang_tanah 7
+OK
+
+# C2. Data baru yang tidak ada di MySQL: sesi login dengan masa berlaku 30 menit
+127.0.0.1:6379> SET session:user_1 "token_abc123_aktif" EX 1800
+OK
+127.0.0.1:6379> TTL session:user_1
+(integer) 1800
+
+# === READ ===
+127.0.0.1:6379> HGETALL tanaman:7
+ 1) "nama_tanaman"
+ 2) "Kacang Tanah"
+ 3) "masa_tanam_hari"
+ 4) "95"
+ 5) "curah_hujan_min"
+ 6) "50.00"
+ 7) "curah_hujan_maks"
+ 8) "150.00"
+ 9) "suhu_min"
+10) "20.00"
+11) "suhu_maks"
+12) "33.00"
+127.0.0.1:6379> GET tanaman:nama:kacang_tanah
+"7"
+127.0.0.1:6379> SISMEMBER tanaman:ids 7
+(integer) 1
+127.0.0.1:6379> GET session:user_1
+"token_abc123_aktif"
+
+# === UPDATE ===
+
+# U1. Ubah satu field (HSET menimpa field yang sama)
+127.0.0.1:6379> HSET tanaman:7 curah_hujan_maks 180.00
+(integer) 0
+127.0.0.1:6379> HGET tanaman:7 curah_hujan_maks
+"180.00"
+
+# U2. Tandai notifikasi 1 sudah dibaca + kurangi counter, atomik dalam satu transaksi
+127.0.0.1:6379> GET notifikasi:unread:1
+"1"
+127.0.0.1:6379> MULTI
+OK
+127.0.0.1:6379> HSET notifikasi:1 status_baca 1
+QUEUED
+127.0.0.1:6379> DECR notifikasi:unread:1
+QUEUED
+127.0.0.1:6379> EXEC
+1) (integer) 0
+2) (integer) 0
+127.0.0.1:6379> HGET notifikasi:1 status_baca
+"1"
+127.0.0.1:6379> GET notifikasi:unread:1
+"0"
+
+# === DELETE ===
+127.0.0.1:6379> DEL tanaman:7
+(integer) 1
+127.0.0.1:6379> SREM tanaman:ids 7
+(integer) 1
+127.0.0.1:6379> DEL tanaman:nama:kacang_tanah
+(integer) 1
+127.0.0.1:6379> EXISTS tanaman:7
+(integer) 0
+127.0.0.1:6379> SMEMBERS tanaman:ids
+1) "1"
+2) "2"
+3) "3"
+4) "4"
+5) "5"
+6) "6"
+
+# === KEDALUWARSA OTOMATIS (TTL) ===
+127.0.0.1:6379> SET session:demo "sementara" EX 3
+OK
+127.0.0.1:6379> TTL session:demo
+(integer) 3
+127.0.0.1:6379> GET session:demo
+(nil)
+127.0.0.1:6379> TTL session:demo
+(integer) -2
+
+# === PULIHKAN keadaan awal agar validasi tetap sesuai ===
+127.0.0.1:6379> DEL session:user_1
+(integer) 1
+127.0.0.1:6379> HSET notifikasi:1 status_baca 0
+(integer) 0
+127.0.0.1:6379> INCR notifikasi:unread:1
+(integer) 1
+127.0.0.1:6379> DBSIZE
+(integer) 55
