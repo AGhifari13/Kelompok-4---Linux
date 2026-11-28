@@ -1,0 +1,42 @@
+# === CREATE ===
+# C1. Tambah tanaman baru (id 7) + daftarkan di index
+HSET tanaman:7 nama_tanaman "Kacang Tanah" masa_tanam_hari 95 curah_hujan_min 50.00 curah_hujan_maks 150.00 suhu_min 20.00 suhu_maks 33.00
+SADD tanaman:ids 7
+SET tanaman:nama:kacang_tanah 7
+# C2. Data baru yang tidak ada di MySQL: sesi login dengan masa berlaku 30 menit
+SET session:user_1 "token_abc123_aktif" EX 1800
+TTL session:user_1
+# === READ ===
+HGETALL tanaman:7
+GET tanaman:nama:kacang_tanah
+SISMEMBER tanaman:ids 7
+GET session:user_1
+# === UPDATE ===
+# U1. Ubah satu field (HSET menimpa field yang sama)
+HSET tanaman:7 curah_hujan_maks 180.00
+HGET tanaman:7 curah_hujan_maks
+# U2. Tandai notifikasi 1 sudah dibaca + kurangi counter, atomik dalam satu transaksi
+GET notifikasi:unread:1
+MULTI
+HSET notifikasi:1 status_baca 1
+DECR notifikasi:unread:1
+EXEC
+HGET notifikasi:1 status_baca
+GET notifikasi:unread:1
+# === DELETE ===
+DEL tanaman:7
+SREM tanaman:ids 7
+DEL tanaman:nama:kacang_tanah
+EXISTS tanaman:7
+SMEMBERS tanaman:ids
+# === KEDALUWARSA OTOMATIS (TTL) ===
+SET session:demo "sementara" EX 3
+TTL session:demo
+#SLEEP 4
+GET session:demo
+TTL session:demo
+# === PULIHKAN keadaan awal agar validasi tetap sesuai ===
+DEL session:user_1
+HSET notifikasi:1 status_baca 0
+INCR notifikasi:unread:1
+DBSIZE
