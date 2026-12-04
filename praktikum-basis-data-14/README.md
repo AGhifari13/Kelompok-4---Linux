@@ -8,7 +8,9 @@ Mata Kuliah: Praktik Basis Data (RPL24108)
 | Komponen | Keterangan |
 | --- | --- |
 | Nama kelompok | Linux |
-| Anggota |  1. Cornelia Nasywa Puji Agustin (264311065) 2. Muhammad Ahnaf Ghifari (264311075) 3. Neisya Grazia Aulia Firdianty (264311079)|
+| Anggota |  1. Cornelia Nasywa Puji Agustin (264311065)
+2. Muhammad Ahnaf Ghifari (264311075) 
+3. Neisya Grazia Aulia Firdianty (264311079)|
 | Nama proyek | Sistem Informasi Cuaca dan Perubahan Iklim bagi Petani |
 | DBMS utama | MySQL/MariaDB (`sdg_rkpl_basdat_db`) |
 | DBMS tambahan | Redis (Docker) |
