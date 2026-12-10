@@ -1,1 +1,7 @@
-
+DBSIZE
+SCARD idx:wilayah
+SMEMBERS idx:wilayah
+SCAN 0 MATCH wilayah:* COUNT 100
+HGETALL wilayah:1
+HGET wilayah:1 nama_wilayah
+TYPE wilayah:1
